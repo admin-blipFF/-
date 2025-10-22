@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比賽計分系統</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 比賽計分系統</h1>
+            <p class="subtitle">賽事管理與計分平台</p>
+        </header>
+
+        <main>
+            <!-- Login Section -->
+            <section id="loginSection" class="section">
+                <h2>主辦方登入</h2>
+                <div class="card">
+                    <input type="text" id="hosterId" placeholder="輸入主辦方 ID" class="input-field">
+                    <button onclick="login()" class="btn btn-primary">登入</button>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="section hidden">
+                <div class="header-actions">
+                    <h2>我的比賽</h2>
+                    <button onclick="showCreateCompetition()" class="btn btn-primary">+ 建立新比賽</button>
+                </div>
+                <div id="competitionList" class="competition-list"></div>
+            </section>
+
+            <!-- Create Competition Section -->
+            <section id="createSection" class="section hidden">
+                <h2>建立新比賽</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label>比賽名稱</label>
+                        <input type="text" id="compName" placeholder="例：2024 春季聯賽" class="input-field">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>比賽類型</label>
+                        <select id="compType" class="input-field" onchange="handleCompTypeChange()">
+                            <option value="">選擇比賽類型</option>
+                            <option value="group">小組賽</option>
+                            <option value="knockout">淘汰賽</option>
+                            <option value="group-knockout">小組晉級賽</option>
+                            <option value="custom">自定義格式</option>
+                        </select>
+                    </div>
+
+                    <div id="groupConfig" class="form-group hidden">
+                        <label>小組數量</label>
+                        <input type="number" id="numGroups" placeholder="例：4" class="input-field" min="1">
+                    </div>
+
+                    <div id="knockoutConfig" class="form-group hidden">
+                        <label>淘汰賽輪數</label>
+                        <select id="knockoutRounds" class="input-field">
+                            <option value="8">8 強賽</option>
+                            <option value="16">16 強賽</option>
+                            <option value="32">32 強賽</option>
+                        </select>
+                    </div>
+
+                    <div id="customConfig" class="form-group hidden">
+                        <label>自定義規則描述</label>
+                        <textarea id="customRules" placeholder="描述您的比賽規則..." class="input-field" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>參賽隊伍/選手（每行一個）</label>
+                        <textarea id="participants" placeholder="隊伍 A&#10;隊伍 B&#10;隊伍 C" class="input-field" rows="6"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="createCompetition()" class="btn btn-primary">建立比賽</button>
+                        <button onclick="backToDashboard()" class="btn btn-secondary">取消</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competition Detail Section -->
+            <section id="detailSection" class="section hidden">
+                <div class="header-actions">
+                    <h2 id="detailTitle">比賽詳情</h2>
+                    <button onclick="backToDashboard()" class="btn btn-secondary">返回</button>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('matches')">比賽場次</button>
+                    <button class="tab-btn" onclick="showTab('standings')">積分榜</button>
+                    <button class="tab-btn" onclick="showTab('bracket')">賽程表</button>
+                </div>
+
+                <div id="matchesTab" class="tab-content">
+                    <div class="card">
+                        <h3>錄入比賽結果</h3>
+                        <div id="matchesList"></div>
+                    </div>
+                </div>
+
+                <div id="standingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <h3>積分排名</h3>
+                        <div id="standingsTable"></div>
+                    </div>
+                </div>
+
+                <div id="bracketTab" class="tab-content hidden">
+                    <div class="card">
+                        <h3>賽程表</h3>
+                        <div id="bracketView"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>處理中...</p>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
